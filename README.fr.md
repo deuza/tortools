@@ -101,8 +101,8 @@ signifie qu'il n'y a pas encore d'exemple.
 
 | Commande | Ce qu'elle montre | Exemple |
 | --- | --- | --- |
-| `torwatch` | lignes importantes du journal au fil de l'eau : avertissements, overload, onionskins jetées, heartbeats | - |
-| `tortrack [S]` | un relevé horodaté toutes les S secondes (300) : créations de circuits traitées et jetées par seconde, flux BEGIN_DIR par seconde, et flags du relais à chaque nouveau consensus ; ajouté à `TOR_TRACK_LOG` | [exemples de lignes](#pendant-et-après-un-incident) |
+| `torwatch` | lignes importantes du journal au fil de l'eau : avertissements, overload, onionskins rejetées, heartbeats | - |
+| `tortrack [S]` | un relevé horodaté toutes les S secondes (300) : créations de circuits traitées et rejetées par seconde, flux BEGIN_DIR par seconde, et flags du relais à chaque nouveau consensus ; ajouté à `TOR_TRACK_LOG` | [exemples de lignes](#pendant-et-après-un-incident) |
 | `torsummary` | bilan local : `torstat`, `tormetrics`, `torconn`, `torbw 6` | [exemple](#bilan-local) |
 | `torstat` | processus tor : âge, mémoire résidente, threads, descripteurs | [dans le bilan](#bilan-local) |
 | `torthreads` | CPU par thread, boucle principale signalée | [exemple](#cpu-par-thread) |
@@ -114,7 +114,7 @@ signifie qu'il n'y a pas encore d'exemple.
 | `torflags` | flags et poids du relais dans le consensus en cache de tor, plus les totaux du réseau, sans requête réseau | [exemple](#flags-dans-le-consensus) |
 | `toronionoo` | vue Onionoo : flags, poids, probabilités de sélection, bande annoncée, overload | - |
 | `torrank [F]` | rang par poids de consensus avec les voisins, parmi tous les relais ou ceux qui portent le flag F | - |
-| `torhist [J]` | onionskins jetées par heure, overloads, démarrages et arrêts, sur toutes les rotations du journal (J : un jour comme `"Dec 02"`) | [exemple](#après-lincident) |
+| `torhist [J]` | onionskins rejetées par heure, overloads, démarrages et arrêts, sur toutes les rotations du journal (J : un jour comme `"Dec 02"`) | [exemple](#après-lincident) |
 | `torflood [G]` | épisodes de flood : début, fin, durée, rejets, pic par minute (G : minutes séparant deux épisodes, 15) | [exemple](#après-lincident) |
 | `torhelp` | liste des commandes et réglages en vigueur | [exemple](#aide-et-réglages-en-vigueur) |
 
@@ -172,8 +172,8 @@ conntrack: 0 / 262144
 
 - Les trois premières lignes de la partie provenant de `tormetrics`
   correspondent aux trois déclencheurs de surcharge : ntor onionskins
-  jetées, OOM interne, épuisement des ports TCP. Ici, un quart des
-  onionskins ont été perdus depuis le démarrage de tor ; un relais en bon
+  rejetées, OOM interne, épuisement des ports TCP. Ici, un quart des
+  onionskins ont été rejetées depuis le démarrage de tor ; un relais en bon
   état reste à 0.
 - `torbw` marque une heure comme `<- asymmetry` lorsque le rapport tx/rx
   dépasse 1,2 ou descend en dessous de 1/1,2, et uniquement si le volume
@@ -291,7 +291,7 @@ Dec 02 06h  dropped: 32608533
 Dec 02 07h  dropped: 32385920
 ```
 
-`torflood` regroupe les onionskins jetées en épisodes. La somme des deux
+`torflood` regroupe les onionskins rejetées en épisodes. La somme des deux
 heures ci-dessus correspond au total du deuxième épisode (32798138 +
 32196315 = 64994453) :
 
