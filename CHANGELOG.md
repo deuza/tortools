@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   the reach of `torhb` and `torboot`.
 - `README.md`: "Example" column in the table of commands, linking each
   command to its sample output, and a `torhelp` example.
+- `README.fr.md`: French version of the examples, the launchers, the "Example"
+  column and the notes.
 
 ### Removed
 
