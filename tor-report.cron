@@ -1,0 +1,18 @@
+# /etc/cron.d/tor-report: daily Tor relay report by email (tortools).
+#
+# Install:
+#     install -o root -g root -m 0644 tor-report.cron /etc/cron.d/tor-report
+#
+# The variables below only apply to this file: they touch neither the
+# crontab of root nor any other scheduled task. Mail delivery needs a
+# working MTA on the relay.
+#
+# Where the report goes: adjust.
+MAILTO=operator@example.org
+#
+# Without this line, cron labels the mail with the charset of its own
+# locale (US-ASCII if empty) and non-ASCII characters show up garbled.
+CONTENT_TYPE="text/plain; charset=UTF-8"
+#
+# Every day at 07:05, in the time zone of the server.
+5 7 * * * root /usr/local/sbin/tor-report

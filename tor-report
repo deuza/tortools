@@ -1,0 +1,51 @@
+#!/bin/sh
+# tor-report: daily report of a Tor relay, meant for cron.
+#
+# Part of tortools 1.0.0, https://github.com/deuza/tortools
+# Released under CC0 1.0 Universal (public domain dedication), see LICENSE.
+#
+# This script only calls the functions of tortools.sh. As they are written
+# in POSIX sh, /bin/sh (dash on Debian) can source them directly.
+# The report goes to standard output: cron mails it, according to the
+# MAILTO and CONTENT_TYPE variables of /etc/cron.d/tor-report.
+#
+# Install:
+#     install -o root -g root -m 0755 tor-report /usr/local/sbin/tor-report
+#
+# Manual test, in an environment as bare as the one cron provides:
+#     env -i HOME=/root LOGNAME=root SHELL=/bin/sh /usr/local/sbin/tor-report
+
+# cron only provides a minimal PATH (/usr/bin:/bin): it is set here.
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+export PATH
+
+# Function library; settings (TOR_INSTANCE, TOR_LOG...) can be set in the
+# environment of this script, for instance in /etc/cron.d/tor-report.
+TORTOOLS=${TORTOOLS:-/usr/local/lib/tortools/tortools.sh}
+if [ ! -r "$TORTOOLS" ]; then
+    echo "tor-report: cannot read the function library: $TORTOOLS" >&2
+    exit 1
+fi
+# shellcheck source=tortools.sh
+. "$TORTOOLS"
+
+# One section of the report: a title, then the command and its arguments.
+# Errors are included in the report, and a failing section does not block
+# the next ones: it is simply reported with its exit code.
+section() {
+    printf '\n== %s ==\n' "$1"
+    shift
+    "$@" 2>&1 || printf '(%s failed, exit code %s)\n' "$1" "$?"
+}
+
+printf 'Tor relay report for %s (%s), %s UTC, tortools %s\n' \
+    "$TOR_NICK" "$(uname -n)" "$(date -u '+%Y-%m-%d %H:%M')" "$TORTOOLS_VERSION"
+section "Tor process" torstat
+section "Flags in the cached consensus" torflags
+section "Load since tor started (MetricsPort)" tormetrics
+section "Network view (Onionoo)" toronionoo
+section "Rank by consensus weight" torrank
+section "Flood episodes in the available logs" torflood
+section "Hourly traffic over the last 24 hours (UTC)" torbw 24
+section "Daily traffic over the last 7 days (vnstat)" vnstat -i "$TOR_IFACE" --style 3 -d 7
+section "Last heartbeat" torhb
