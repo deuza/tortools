@@ -92,24 +92,27 @@ line that sources `tortools.sh`.
 
 ## Commands
 
-| Command | What it shows |
-| --- | --- |
-| `torwatch` | important log lines as they come: warnings, overload, dropped onionskins, heartbeats |
-| `tortrack [S]` | a timestamped sample every S seconds (300): processed and dropped circuit creations per second, BEGIN_DIR streams per second, and the relay flags at each new consensus; appended to `TOR_TRACK_LOG` |
-| `torsummary` | local summary: `torstat`, `tormetrics`, `torconn`, `torbw 6` |
-| `torstat` | tor process: age, resident memory, threads, file descriptors |
-| `torthreads` | CPU per thread, with the main loop marked |
-| `tormetrics [-r]` | MetricsPort counters: overload triggers, sockets, rate limits, BEGIN_DIR, circuits, DoS defenses (`-r`: raw lines) |
-| `torconn` | sockets, ORPort connections, ephemeral ports, conntrack |
-| `torbw [N]` | hourly traffic over N hours (12), flagging tx/rx asymmetry |
-| `torhb` | last heartbeat block |
-| `torboot` | last start of tor: version, reachability self-tests, bootstrap |
-| `torflags` | flags and weight of the relay in the consensus cached by tor, plus network totals, without any network request |
-| `toronionoo` | Onionoo view: flags, weight, selection probabilities, advertised bandwidth, overload |
-| `torrank [F]` | rank by consensus weight with neighbours, among all relays or those with flag F |
-| `torhist [D]` | dropped onionskins per hour, overloads, starts and stops, over all log rotations (D: a day such as `"Dec 02"`) |
-| `torflood [G]` | flood episodes: start, end, duration, drops, peak per minute (G: minutes between two episodes, 15) |
-| `torhelp` | list of commands and settings in use |
+Sample outputs are in [Examples](#examples); the last column links to each one.
+A dash means there is no example yet.
+
+| Command | What it shows | Example |
+| --- | --- | --- |
+| `torwatch` | important log lines as they come: warnings, overload, dropped onionskins, heartbeats | - |
+| `tortrack [S]` | a timestamped sample every S seconds (300): processed and dropped circuit creations per second, BEGIN_DIR streams per second, and the relay flags at each new consensus; appended to `TOR_TRACK_LOG` | [sample lines](#during-and-after-an-incident) |
+| `torsummary` | local summary: `torstat`, `tormetrics`, `torconn`, `torbw 6` | [example](#local-summary) |
+| `torstat` | tor process: age, resident memory, threads, file descriptors | [in the summary](#local-summary) |
+| `torthreads` | CPU per thread, with the main loop marked | [example](#cpu-per-thread) |
+| `tormetrics [-r]` | MetricsPort counters: overload triggers, sockets, rate limits, BEGIN_DIR, circuits, DoS defenses (`-r`: raw lines) | [summary](#local-summary), [raw](#raw-metricsport-lines) |
+| `torconn` | sockets, ORPort connections, ephemeral ports, conntrack | [in the summary](#local-summary) |
+| `torbw [N]` | hourly traffic over N hours (12), flagging tx/rx asymmetry | [in the summary](#local-summary) |
+| `torhb` | last heartbeat block | [example](#heartbeat-and-last-start) |
+| `torboot` | last start of tor: version, reachability self-tests, bootstrap | [example](#heartbeat-and-last-start) |
+| `torflags` | flags and weight of the relay in the consensus cached by tor, plus network totals, without any network request | [example](#flags-in-the-consensus) |
+| `toronionoo` | Onionoo view: flags, weight, selection probabilities, advertised bandwidth, overload | - |
+| `torrank [F]` | rank by consensus weight with neighbours, among all relays or those with flag F | - |
+| `torhist [D]` | dropped onionskins per hour, overloads, starts and stops, over all log rotations (D: a day such as `"Dec 02"`) | [example](#after-the-incident) |
+| `torflood [G]` | flood episodes: start, end, duration, drops, peak per minute (G: minutes between two episodes, 15) | [example](#after-the-incident) |
+| `torhelp` | list of commands and settings in use | [example](#help-and-settings-in-use) |
 
 ## Examples
 
@@ -280,6 +283,49 @@ the total of the second episode (32798138 + 32196315 = 64994453):
 # torflood
 Nov 20 03:10 -> Nov 20 03:37     28 min       1203112 dropped  peak     98000/min
 Dec 02 06:00 -> Dec 02 07:59    120 min      64994453 dropped  peak    712000/min
+```
+
+### Help and settings in use
+
+`torhelp` lists the commands and, at the bottom, the settings in use: what
+was detected and what you overrode. A quick way to check that the relay,
+the log and the interface are the right ones:
+
+```text
+# torhelp
+tortools 1.0.0, https://github.com/deuza/tortools
+
+  Live
+    torwatch         important log lines, as they come (Ctrl-C)
+    tortrack [S]     timestamped sample every S s (300): rates, drops,
+                     consensus changes, written to TOR_TRACK_LOG
+  Relay state
+    torsummary       local summary: torstat, tormetrics, torconn, torbw 6
+    torstat          process: age, memory, threads, descriptors
+    torthreads       CPU per thread, main loop marked
+    tormetrics [-r]  MetricsPort counters (-r: raw lines)
+    torconn          sockets, ephemeral ports, conntrack
+    torbw [N]        hourly traffic over N hours (12), tx/rx asymmetry
+    torhb            last heartbeat
+    torboot          last start: version, reachability, bootstrap
+  Network view
+    torflags         flags and weight in the cached consensus, totals
+    toronionoo       Onionoo: flags, weight, probabilities, overload
+    torrank [F]      rank by consensus weight (F: Guard, HSDir...)
+  After the fact
+    torhist [D]      drops per hour and key events (D: "Dec 02")
+    torflood [G]     flood episodes: start, end, volume, peak
+
+  Settings in use
+    relay            fakerelay 86AE961CD388F9692C65113FD72316FF2331B76E
+    TOR_INSTANCE     tor@default
+    TOR_LOG          /var/log/tor/notices.log
+    TOR_METRICS_URL  http://127.0.0.1:9035/metrics
+    TOR_CACHE        /var/lib/tor
+    TOR_IFACE        eth0
+    TOR_ORPORT       9001
+    TOR_TRACK_LOG    /var/log/tortrack.log
+    TOR_ALERT        (none)
 ```
 
 ## During and after an incident

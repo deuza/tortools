@@ -16,6 +16,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   in one command, with screen and with tmux.
 - `README.md`: last line expected from `--verify-config`, and a note on
   the reach of `torhb` and `torboot`.
+- `README.md`: "Example" column in the table of commands, linking each
+  command to its sample output, and a `torhelp` example.
+
+### Removed
+
+- `tortools-README.md`, a copy of `README.md` as it was before the examples.
 
 ## [1.0.0] - 2026-12-03
 
