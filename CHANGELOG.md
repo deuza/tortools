@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `README.md`: "Examples" section with the output of `torsummary`,
+  `tormetrics -r`, `torthreads`, `torflags` (present and absent), `torhb`,
+  `torboot`, `torhist` and `torflood`, produced on a test relay.
+- `README.md`: launchers that open the `torwatch` and `tortrack` windows
+  in one command, with screen and with tmux.
+- `README.md`: last line expected from `--verify-config`, and a note on
+  the reach of `torhb` and `torboot`.
+
 ## [1.0.0] - 2026-12-03
 
 First public release, derived from private shell functions written to
