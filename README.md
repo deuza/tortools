@@ -1,4 +1,13 @@
-# tortools
+[![License: CC0](https://img.shields.io/badge/license-CC0_1.0-lightgrey.svg?style=plastic)](https://creativecommons.org/publicdomain/zero/1.0/)
+![Hack The Planet](https://img.shields.io/badge/hack-the--planet-black?style=plastic&logo=Debian&logoColor=white)
+![Built With Love](https://img.shields.io/badge/built%20with-%E2%9D%A4%20by%20DeuZa-red?style=plastic)
+
+![GitHub release](https://img.shields.io/github/v/release/deuza/tortools?label=release&style=plastic)
+[![GitHub last commit](https://img.shields.io/github/last-commit/deuza/tortools?style=plastic)](https://github.com/deuza/ianalyze-web/commits/main)
+![GitHub commit activity](https://img.shields.io/github/commit-activity/t/deuza/tortools?style=plastic)
+![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/deuza/tortools?style=plastic)
+
+# Tor Tools
 
 Shell functions for Tor relay operators: watch a relay live, read its
 MetricsPort and its place in the consensus, and reconstruct flood episodes
@@ -445,5 +454,7 @@ env -i HOME=/root LOGNAME=root SHELL=/bin/sh /usr/local/sbin/tor-report
 
 ## License
 
-[CC0 1.0 Universal](LICENSE): public domain dedication. Use it, change it,
-share it, no strings attached.
+[![CC0](https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/cc-zero.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
+
+<p align="center">With ❤️ by <a href="https://github.com/deuza">DeuZa</a></p>
+
